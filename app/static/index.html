@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REDNA · Analisador de funis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <p class="eyebrow">REDNA · ferramenta interna</p>
+        <h1>Analisador de funis</h1>
+        <p class="lede">
+          Cola um URL (ou alguns). Lemos o HTML e as ligações óbvias de funil —
+          início, oferta, formulário, checkout, obrigado — e devolvemos o mapa,
+          o que existe e o que falta. Sem taxas de conversão, receita ou tráfego inventados.
+        </p>
+      </header>
+
+      <form id="formulario" class="card form">
+        <label for="urls">URLs <span>um por linha, no máximo 5</span></label>
+        <textarea
+          id="urls"
+          name="urls"
+          rows="5"
+          required
+          placeholder="https://exemplo.pt/oferta"
+        ></textarea>
+        <div class="actions">
+          <button type="submit" id="botao">Analisar</button>
+          <p class="hint">Seguimos até 8 páginas no mesmo sítio. Não lemos Instagram nem enviamos e-mails.</p>
+        </div>
+      </form>
+
+      <p id="estado" class="estado" hidden></p>
+      <div id="resultado" hidden></div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
