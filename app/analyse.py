@@ -391,6 +391,11 @@ def _potencial(pilares: list[PilarResumo], lacunas: list[Lacuna], paginas_ok: in
     fraco = {k for k, v in estado.items() if v in {"pouco_claro", "quebrado"}}
     partes: list[str] = []
 
+    def juntar(nomes: list[str]) -> str:
+        if len(nomes) == 1:
+            return nomes[0]
+        return ", ".join(nomes[:-1]) + " e " + nomes[-1]
+
     if tem:
         etiquetas = {
             "oferta": "oferta",
@@ -399,11 +404,8 @@ def _potencial(pilares: list[PilarResumo], lacunas: list[Lacuna], paginas_ok: in
             "prova": "prova",
             "cta": "CTA",
         }
-        nomes = [etiquetas[k] for k in ("oferta", "captura", "checkout", "prova", "cta") if k in tem]
-        if len(nomes) == 1:
-            partes.append(f"Há {nomes[0]}")
-        else:
-            partes.append("Há " + ", ".join(nomes[:-1]) + " e " + nomes[-1])
+        nomes_ok = [etiquetas[k] for k in ("oferta", "captura", "checkout", "prova", "cta") if k in tem]
+        partes.append("Há " + juntar(nomes_ok))
     if "oferta" in fraco:
         partes.append("a oferta está pouco clara")
     faltas = [k for k in ("prova", "captura", "cta", "checkout") if estado.get(k) in {"ausente", "nao_visivel"}]
@@ -414,7 +416,7 @@ def _potencial(pilares: list[PilarResumo], lacunas: list[Lacuna], paginas_ok: in
         "checkout": "checkout visível",
     }
     if faltas:
-        partes.append("falta " + " e ".join(nomes[k] for k in faltas))
+        partes.append("falta " + juntar([nomes[k] for k in faltas]))
     if any(l.tipo == "fuga" for l in lacunas):
         partes.append("há fuga entre passos no que é visível")
 
