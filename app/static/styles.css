@@ -1,0 +1,247 @@
+:root {
+  --paper: #f3eee4;
+  --ink: #1b1714;
+  --muted: #6d655c;
+  --card: #fffdf8;
+  --line: #d9d0c3;
+  --accent: #8f2a2a;
+  --accent-ink: #fff8f2;
+  --ok: #2b5a3c;
+  --warn: #8a4b12;
+  --bad: #8f2a2a;
+  --soft: #ece4d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.shell {
+  width: min(960px, calc(100% - 2rem));
+  margin: 2.5rem auto 4rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.lede,
+.hint {
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0 0 1.75rem;
+  max-width: 42rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+}
+
+.form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form label span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea:focus,
+button:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.estado {
+  margin: 1rem 0 0;
+  color: var(--warn);
+}
+
+.mapa {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.25rem 0;
+}
+
+.passo {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.85rem;
+  min-height: 8.5rem;
+}
+
+.passo.off {
+  background: var(--soft);
+}
+
+.passo small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.passo a {
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.pilares,
+.lista {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.pilar,
+.item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+}
+
+.marca {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.presente {
+  color: var(--ok);
+  background: #e4f0e7;
+}
+
+.pouco_claro,
+.nao_visivel {
+  color: var(--warn);
+  background: #f4e6d2;
+}
+
+.ausente,
+.quebrado,
+.em_falta,
+.fuga {
+  color: var(--bad);
+  background: #f6e4e1;
+}
+
+.potencial {
+  margin-top: 1.25rem;
+  border-left: 4px solid var(--accent);
+}
+
+.paginas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.paginas th,
+.paginas td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.35rem;
+  vertical-align: top;
+}
+
+.bloco {
+  margin-top: 2rem;
+}
+
+.bloco h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.evidencia {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .mapa {
+    grid-template-columns: 1fr;
+  }
+}
